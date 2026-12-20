@@ -232,7 +232,7 @@ covers:
 
 ## Credits
 
-Benny Chan - MacroKinetic, London
+Benny Chan – MacroKinetic MediaTech Limited, London
 
 ## Trademarks
 

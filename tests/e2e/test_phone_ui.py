@@ -60,7 +60,8 @@ class Server:
         self.proc: subprocess.Popen | None = None
 
     def start(self) -> None:
-        env = dict(os.environ, OPA_DB=str(self.db), PYTHONUNBUFFERED="1")
+        env = dict(os.environ, OPA_DB=str(self.db), PYTHONUNBUFFERED="1",
+                   OPA_HANDOFF_URL="https://example.org/assistant")
         self.proc = subprocess.Popen(
             [sys.executable, "-m", "old_phone_agent", "serve", "--port", str(self.port),
              "--log-level", "warning"],

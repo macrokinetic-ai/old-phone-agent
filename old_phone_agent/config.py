@@ -20,7 +20,7 @@ class Settings:
     # Hostnames/IPs the Host header may carry. Loopback names are always allowed.
     allowed_hosts: list[str] = field(default_factory=list)
     # Link shown next to the Manual handoff text. Plain link out, nothing automated.
-    handoff_url: str = "https://www.meta.ai/"
+    handoff_url: str = ""  # set OPA_HANDOFF_URL; no default, see README
     handoff_label: str = "Open Muse"
     # "none" (default) or "local" (Milestone 2 stub: reports unavailable).
     model: str = "none"

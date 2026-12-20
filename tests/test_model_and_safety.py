@@ -131,3 +131,12 @@ def test_reset_cli_matches_api(settings, clock):
         assert conn.execute("SELECT client_request_id FROM jobs").fetchall()[0][0] == "keep-me-0001"
     finally:
         conn.close()
+
+
+def test_no_default_handoff_link(monkeypatch):
+    # We ship no third-party address; the owner sets OPA_HANDOFF_URL themselves.
+    monkeypatch.delenv("OPA_HANDOFF_URL", raising=False)
+    assert Settings().handoff_url == ""
+    assert Settings.from_env().handoff_url == ""
+    monkeypatch.setenv("OPA_HANDOFF_URL", " https://example.org/a ")
+    assert Settings.from_env().handoff_url == "https://example.org/a"

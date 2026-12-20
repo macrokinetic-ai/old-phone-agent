@@ -2,7 +2,7 @@
 
 **Give your old phone a second life.**
 
-Old Phone Agent turns an old iPhone or Android phone into a desk terminal for
+Old Phone Agent turns an old phone into a desk terminal for
 a small agent that runs on your own PC. The PC (the *host*) does the work. The
 phone shows results, and with the reviewer role it lets you save or dismiss a
 proposed draft with one big tap. Nothing goes to the cloud.
@@ -161,7 +161,7 @@ Settings come from environment variables:
   git-ignored.
 - `OPA_ALLOWED_HOSTS`: extra Host names, comma separated. Use it when you
   bind to `0.0.0.0`.
-- `OPA_HANDOFF_URL`: the Manual handoff link. An empty value hides it.
+- `OPA_HANDOFF_URL`: the Manual handoff link (empty by default, which hides it; the Copy button still works). We do not ship a default address: set it to the assistant's official web address that you use yourself.
 - `OPA_MODEL`: `none` (the default) or `local` (the Milestone 2 stub, which
   is always unavailable).
 

@@ -183,8 +183,29 @@ def test_phone_ui_demo_at_320px(server, browser):
     area = card.locator("textarea.handoff-text")
     expect(area).to_have_value(re.compile("Heading removed"))
     expect(card.locator("a.link-out")).to_have_attribute("rel", "noopener noreferrer")
+    card.locator("text=Copy text").click()
+    expect(card.locator(".handoff-body .msg").first).to_have_text(re.compile("Copied|Text selected"))
+    card.locator("textarea.note-input").fill("Answer pasted back by hand.")
+    card.locator("text=Save as my note").click()
+    expect(card.locator("pre.note")).to_have_text("Answer pasted back by hand.")
+    expect(card.locator(".badge.draft_saved")).to_be_visible()  # status untouched
 
-    # 6. Host stops -> offline banner with the last sync time.
+    # 6. Polling stops while the page is hidden and resumes on return.
+    polls: list[str] = []
+    viewer.on("request", lambda r: polls.append(r.url) if "/jobs?" in r.url else None)
+    set_hidden = """h => {
+        Object.defineProperty(document, 'hidden', {configurable: true, get: () => h});
+        document.dispatchEvent(new Event('visibilitychange'));
+    }"""
+    viewer.evaluate(set_hidden, True)
+    polls.clear()
+    viewer.wait_for_timeout(11000)  # two poll intervals
+    assert polls == [], f"polled while hidden: {polls}"
+    viewer.evaluate(set_hidden, False)
+    viewer.wait_for_timeout(1500)
+    assert len(polls) >= 1, "no immediate refresh on becoming visible"
+
+    # 7. Host stops -> offline banner with the last sync time.
     banner = reviewer.locator("#banner")
     expect(banner).to_be_hidden()
     server.stop()

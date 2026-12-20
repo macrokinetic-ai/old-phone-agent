@@ -55,7 +55,7 @@ Legend: **pass**, **fail** (with an issue link), **not yet tested**.
 
 | # | Device (example) | OS | Browser | Pair | Job + result | Save draft x2 = 1 draft | Read-only display | Offline banner | Polling stops when hidden | Copy / fallback | CA install + removal | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0 | Playwright emulation, 320x640 CSS px, desktop runner | Ubuntu / Windows / macOS (CI) | Chromium (Playwright 1.66.1) | pass | pass | pass | pass | pass | not yet tested | not yet tested | n/a | **pass (emulation only)** |
+| 0 | Playwright emulation, 320x640 CSS px, desktop runner | Ubuntu / Windows / macOS (CI) | Chromium (Playwright 1.66.1) | pass | pass | pass | pass | pass | pass (simulated `document.hidden`) | pass (desktop clipboard) | n/a | **pass (emulation only)** |
 | 1 | iPhone 4S | iOS 9.3.x | Safari | not yet tested | not yet tested | not yet tested | not yet tested | not yet tested | not yet tested | not yet tested | not yet tested | not yet tested |
 | 2 | iPhone 5 | iOS 10.3.x | Safari | not yet tested | not yet tested | not yet tested | not yet tested | not yet tested | not yet tested | not yet tested | not yet tested | not yet tested |
 | 3 | iPhone 5s / 6 | iOS 12.5.x | Safari | not yet tested | not yet tested | not yet tested | not yet tested | not yet tested | not yet tested | not yet tested | not yet tested | not yet tested |
@@ -75,11 +75,14 @@ three OSes:
 - a double tap that leaves exactly one draft (checked in SQLite);
 - a second browser context that has no action buttons and gets `403` on a
   forged write;
+- the Manual handoff (copy, and a paste-back note that leaves the status
+  alone);
+- no polling while `document.hidden` is simulated, and an immediate refresh
+  on return;
 - the offline banner after the server process stops;
 - no horizontal scroll at 320 px.
 
-It does not test visibility-driven polling, real clipboards or certificate
-trust.
+It cannot test a real screen lock, a phone's clipboard or certificate trust.
 
 ## What only a real old phone can prove
 

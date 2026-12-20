@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>Old Phone Agent</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<div id="banner" class="banner" role="status" aria-live="polite" hidden></div>
+<header class="top">
+  <h1>Desk terminal</h1>
+  <p id="who" class="who"></p>
+  <p id="sync" class="sync">Last sync: never</p>
+</header>
+
+<section id="pair-view" class="panel" hidden>
+  <h2>Pair this phone</h2>
+  <p id="pair-reason" class="muted">Ask the host for a pairing code. Run <code>python -m old_phone_agent pair</code> on the host, or open the host page there.</p>
+  <form id="pair-form" autocomplete="off" novalidate>
+    <label for="pair-code">Pairing code (8 digits)</label>
+    <input id="pair-code" name="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <label for="pair-name">Name for this phone</label>
+    <input id="pair-name" name="name" type="text" maxlength="40" value="Old phone" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <button id="pair-btn" type="submit" class="btn primary">Pair</button>
+    <p id="pair-msg" class="msg" role="alert"></p>
+  </form>
+</section>
+
+<main id="jobs-view" hidden>
+  <p id="empty" class="muted">No jobs yet. On the host, run <code>python -m old_phone_agent demo</code>.</p>
+  <div id="jobs"></div>
+</main>
+
+<script src="/static/js/dom.js"></script>
+<script src="/static/js/net.js"></script>
+<script src="/static/js/render.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

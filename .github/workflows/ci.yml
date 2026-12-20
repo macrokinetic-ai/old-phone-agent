@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: tests (${{ matrix.os }}, Python 3.12)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Install Chromium for Playwright (Linux, with system deps)
+        if: runner.os == 'Linux'
+        run: python -m playwright install --with-deps chromium
+
+      - name: Install Chromium for Playwright
+        if: runner.os != 'Linux'
+        run: python -m playwright install chromium
+
+      - name: Unit and integration tests
+        run: python -m pytest -m "not e2e" -v
+
+      - name: Playwright phone UI run (320 px)
+        env:
+          OPA_E2E_REQUIRED: "1"
+        run: python -m pytest -m e2e -v -rs
+
+      - name: Concurrency test, repeated
+        shell: bash
+        run: |
+          for i in $(seq 1 10); do
+            python -m pytest -q tests/test_decisions.py -k "at_once" || exit 1
+          done

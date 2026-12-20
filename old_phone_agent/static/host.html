@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old Phone Agent - host</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<header class="top">
+  <h1>Host</h1>
+  <p class="who">Owner page. Works only on this computer (loopback).</p>
+</header>
+
+<section class="panel">
+  <h2>Pair a phone</h2>
+  <button id="code-reviewer" type="button" class="btn primary">Reviewer code</button>
+  <button id="code-viewer" type="button" class="btn">Desk display code</button>
+  <p id="code-role" class="muted"></p>
+  <p id="code-value" class="code-big" aria-live="polite"></p>
+  <p id="code-expiry" class="muted small"></p>
+</section>
+
+<section class="panel">
+  <h2>Demo</h2>
+  <button id="demo-job" type="button" class="btn primary">Create demo job</button>
+  <button id="demo-reset" type="button" class="btn">Reset demo data</button>
+  <p id="demo-msg" class="msg" role="status"></p>
+</section>
+
+<section class="panel">
+  <h2>Paired devices</h2>
+  <table>
+    <thead><tr><th>Name</th><th>Role</th><th>Status</th><th></th></tr></thead>
+    <tbody id="devices"></tbody>
+  </table>
+</section>
+
+<script src="/static/js/dom.js"></script>
+<script src="/static/js/net.js"></script>
+<script src="/static/js/host.js"></script>
+</body>
+</html>

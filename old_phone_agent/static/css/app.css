@@ -1,0 +1,158 @@
+/* Old Phone Agent - phone UI.
+ * Conservative CSS for old browsers: no custom properties, no grid, no gap,
+ * no :focus-visible. Works from 320 CSS px. High contrast, big tap targets. */
+
+[hidden] { display: none !important; }
+
+* { -webkit-box-sizing: border-box; box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 0 12px 32px;
+  background: #101010;
+  color: #ffffff;
+  font-family: -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.4;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+h1 { font-size: 24px; margin: 12px 0 4px; }
+h2 { font-size: 22px; margin: 16px 0 8px; }
+h3 { font-size: 20px; margin: 0 0 6px; }
+h4 { font-size: 16px; margin: 12px 0 4px; color: #d8d8d8; text-transform: uppercase; letter-spacing: 0.04em; }
+
+code { font-family: Menlo, Consolas, monospace; font-size: 15px; color: #ffe066; }
+
+.top { padding: 4px 0 8px; border-bottom: 2px solid #333333; margin-bottom: 12px; }
+.who { margin: 0; color: #e6e6e6; font-size: 16px; }
+.sync { margin: 2px 0 0; color: #b8f5c8; font-size: 16px; }
+.sync.stale { color: #ffb3b3; font-weight: bold; }
+
+.banner {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin: 0 -12px;
+  padding: 12px;
+  background: #b00020;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+.muted { color: #c8c8c8; }
+.small { font-size: 15px; }
+.bad { color: #ffb3b3; font-weight: bold; }
+.msg { min-height: 1em; margin: 8px 0; color: #ffe066; font-size: 16px; }
+
+.panel, .job {
+  background: #1c1c1c;
+  border: 2px solid #3a3a3a;
+  border-radius: 6px;
+  padding: 12px;
+  margin: 0 0 16px;
+}
+
+label { display: block; margin: 12px 0 4px; font-weight: bold; font-size: 16px; }
+
+input[type="text"], textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px;
+  border: 2px solid #8a8a8a;
+  border-radius: 4px;
+  background: #000000;
+  color: #ffffff;
+  font-size: 18px; /* >= 16px stops iOS zooming on focus */
+  font-family: inherit;
+}
+#pair-code { font-size: 26px; letter-spacing: 0.15em; font-family: Menlo, Consolas, monospace; }
+textarea { line-height: 1.35; font-size: 16px; }
+
+.btn {
+  display: inline-block;
+  min-height: 48px;
+  min-width: 48px;
+  margin: 10px 8px 0 0;
+  padding: 11px 18px;
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  background: #2b2b2b;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+}
+.btn.primary { background: #ffd400; border-color: #ffd400; color: #000000; }
+.btn.link { background: transparent; border-color: #8ab4ff; color: #8ab4ff; }
+.btn.link-out { display: block; background: transparent; border-color: #8ab4ff; color: #8ab4ff; }
+.btn:focus, input:focus, textarea:focus { outline: 3px solid #8ab4ff; outline-offset: 2px; }
+.btn[disabled] { opacity: 0.6; }
+#pair-btn { display: block; width: 100%; }
+
+.actions .btn { width: 46%; margin-right: 3%; }
+
+.status { margin: 0 0 6px; color: #e6e6e6; }
+.badges { margin: 0 0 8px; }
+.badge {
+  display: inline-block;
+  margin: 0 6px 6px 0;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: bold;
+  background: #444444;
+  color: #ffffff;
+}
+.badge.needs_review { background: #ffd400; color: #000000; }
+.badge.draft_saved { background: #2e7d32; color: #ffffff; }
+.badge.dismissed { background: #555555; }
+.badge.late { background: #e65100; color: #ffffff; }
+.badge.demo { background: #1e3a8a; color: #ffffff; }
+
+.summary { font-size: 24px; font-weight: bold; margin: 8px 0 4px; color: #ffffff; }
+.facts { margin: 4px 0 8px; padding-left: 22px; }
+.facts li { margin: 2px 0; }
+.price { color: #b8f5c8; }
+
+.draft { border-left: 4px solid #ffd400; padding-left: 10px; margin: 12px 0; }
+.draft.saved { border-left-color: #4caf50; }
+pre.text {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  margin: 0;
+  font-family: inherit;
+  font-size: 16px;
+  color: #f2f2f2;
+}
+
+.readonly {
+  margin: 10px 0 0;
+  padding: 10px;
+  border: 2px dashed #8a8a8a;
+  border-radius: 4px;
+  color: #e6e6e6;
+  font-weight: bold;
+  text-align: center;
+}
+
+.handoff { margin-top: 14px; border-top: 1px solid #3a3a3a; padding-top: 4px; }
+.handoff-body p { margin: 8px 0; }
+
+/* Host page */
+.code-big { font-family: Menlo, Consolas, monospace; font-size: 40px; letter-spacing: 0.1em; color: #ffd400; margin: 8px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #3a3a3a; vertical-align: top; }
+td .btn { margin: 0; min-height: 40px; padding: 6px 10px; font-size: 15px; }
